@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bug Details | BugTrace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Bug Details</h1>
+
+    <div class="chart-panel">
+        <h2>{{ bug.title }}</h2>
+
+        <p><strong>Bug ID:</strong> {{ bug.bug_id }}</p>
+        <p><strong>Description:</strong> {{ bug.description }}</p>
+        <p><strong>Severity:</strong> {{ bug.severity }}</p>
+        <p><strong>Status:</strong> {{ bug.status }}</p>
+        <p><strong>Reported By:</strong> {{ bug.reported_by }}</p>
+        <p><strong>Created At:</strong> {{ bug.created_at }}</p>
+
+        <p><strong>Estimated Resolution:</strong>
+            {{ bug.estimated_resolution_hours if bug.estimated_resolution_hours is not none else 'Not available' }}
+            {% if bug.estimated_resolution_hours is not none %} hours {% endif %}
+        </p>
+
+        <p><strong>Actual Resolution:</strong>
+            {{ bug.actual_resolution_hours if bug.actual_resolution_hours is not none else 'Not resolved yet' }}
+            {% if bug.actual_resolution_hours is not none %} hours {% endif %}
+        </p>
+
+        <p><strong>Resolved At:</strong>
+            {{ bug.resolved_at if bug.resolved_at else 'Not resolved yet' }}
+        </p>
+
+        <a href="{{ url_for('view_bugs') }}">Back to Bug Reports</a>
+    </div>
+</div>
+
+</body>
+</html>

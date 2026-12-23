@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BugTrace | Analytics Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a class="brand" href="/">
+        <span class="brand-icon">B</span>
+        <span>BugTrace</span>
+    </a>
+
+    <nav class="site-nav">
+        <a href="/">Report Bug</a>
+        <a href="/bugs">Bug Reports</a>
+        <a href="/dashboard" class="active">Analytics</a>
+    </nav>
+</header>
+
+<main class="page-shell">
+
+    <section class="welcome-section">
+        <div>
+            <p class="eyebrow">PROJECT INSIGHTS</p>
+            <h1>Analytics Dashboard</h1>
+            <p class="welcome-text">
+                Monitor software defects, analyze severity
+                and understand resolution performance.
+            </p>
+        </div>
+
+        <div class="welcome-icon">BT</div>
+    </section>
+
+    {% set counts = namespace(open=0, progress=0, resolved=0) %}
+
+    {% for item in status_data %}
+        {% if item.status == 'Open' %}
+            {% set counts.open = item.count %}
+        {% elif item.status == 'In Progress' %}
+            {% set counts.progress = item.count %}
+        {% elif item.status == 'Resolved' %}
+            {% set counts.resolved = item.count %}
+        {% endif %}
+    {% endfor %}
+
+    <section class="dashboard-cards">
+
+        <div class="metric-card">
+            <p>Total Bugs</p>
+            <h2>{{ total }}</h2>
+            <span>All reported defects</span>
+        </div>
+
+        <div class="metric-card">
+            <p>Open Bugs</p>
+            <h2>{{ counts.open }}</h2>
+            <span>Awaiting attention</span>
+        </div>
+
+        <div class="metric-card">
+            <p>In Progress</p>
+            <h2>{{ counts.progress }}</h2>
+            <span>Currently being handled</span>
+        </div>
+
+        <div class="metric-card">
+            <p>Resolved Bugs</p>
+            <h2>{{ counts.resolved }}</h2>
+            <span>Successfully resolved</span>
+        </div>
+
+    </section>
+
+    <section class="metric-card resolution-card">
+        <p>Average Resolution Time</p>
+        <h2>
+            {% if avg_hours is not none %}
+                {{ "%.2f"|format(avg_hours) }} Hours
+            {% else %}
+                N/A
+            {% endif %}
+        </h2>
+        <span>Average time taken to resolve reported bugs</span>
+    </section>
+
+<section class="dashboard-section performance-section">
+
+    <div class="section-heading">
+        <p class="eyebrow">PERFORMANCE INSIGHTS</p>
+        <h2>Resolution Performance Analytics</h2>
+        <p>Compare estimated resolution time with actual completion time.</p>
+    </div>
+
+    <div class="dashboard-cards">
+
+        <div class="metric-card">
+            <p>Compared Bugs</p>
+            <h2>{{ performance.compared_bugs or 0 }}</h2>
+            <span>Resolved bugs with estimates</span>
+        </div>
+
+        <div class="metric-card">
+            <p>Within Estimate</p>
+            <h2>{{ performance.within_estimate or 0 }}</h2>
+            <span>Resolved within predicted time</span>
+        </div>
+
+        <div class="metric-card">
+            <p>Exceeded Estimate</p>
+            <h2>{{ performance.exceeded_estimate or 0 }}</h2>
+            <span>Required more time than predicted</span>
+        </div>
+
+        <div class="metric-card">
+            <p>Average Time Difference</p>
+            <h2>
+                {% if performance.average_difference is not none %}
+                    {{ performance.average_difference }} hrs
+                {% else %}
+                    N/A
+                {% endif %}
+            </h2>
+            <span>Actual time minus estimated time</span>
+        </div>
+
+    </div>
+
+</section>
+<!-- Monthly Bug Resolution Trends -->
+
+<section class="dashboard-section trend-section">
+
+    <div class="section-heading">
+        <p class="eyebrow">TIME-BASED ANALYSIS</p>
+        <h2>Monthly Bug Resolution Trends</h2>
+        <p>Compare bugs reported and resolved each month.</p>
+    </div>
+
+    <div class="chart-panel">
+        <div class="chart-container">
+            <canvas id="trendChart"></canvas>
+        </div>
+    </div>
+
+</section>
+
+
+<section class="dashboard-charts">
+
+    <div class="chart-panel">
+        <h2>Bug Status Distribution</h2>
+        <p>Number of bugs in each status category</p>
+        <div class="chart-container">
+            <canvas id="statusChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-panel">
+        <h2>Bug Severity Distribution</h2>
+        <p>Breakdown of reported bug severity</p>
+        <div class="chart-container">
+            <canvas id="severityChart"></canvas>
+        </div>
+    </div>
+
+</section>
+
+
+    <section class="dashboard-section">
+        <h2>Recurring Bug Analysis</h2>
+        <p>Bug titles reported more than once.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bug Title</th>
+                        <th>Occurrences</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for bug in recurring_bugs %}
+                    <tr>
+                        <td>{{ bug.title }}</td>
+                        <td>
+                            <strong>{{ bug.occurrences }}</strong>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="2" class="empty-state">
+                            No recurring bugs found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Bug Status Details</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Number of Bugs</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in status_data %}
+                    <tr>
+                        <td>{{ item.status }}</td>
+                        <td>{{ item.count }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="2">No bug data available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Bug Severity Details</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Severity</th>
+                        <th>Number of Bugs</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in severity_data %}
+                    <tr>
+                        <td>{{ item.severity }}</td>
+                        <td>{{ item.count }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="2">No severity data available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    BugTrace — Intelligent Software Defect Management System
+</footer>
+<div id="chartData"
+     data-status='{{ status_data | tojson | safe }}'
+     data-severity='{{ severity_data | tojson | safe }}'
+     data-monthly='{{ monthly_trends | tojson | safe }}'
+     style="display:none;">
+</div>
+
+<script>
+    const chartData = document.getElementById('chartData');
+
+const statusData = JSON.parse(chartData.dataset.status);
+const severityData = JSON.parse(chartData.dataset.severity);
+const monthlyData = JSON.parse(chartData.dataset.monthly);
+
+    // Status Chart
+    new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: statusData.map(item => item.status),
+            datasets: [{
+                label: 'Number of Bugs',
+                data: statusData.map(item => item.count)
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    // Severity Chart
+    new Chart(document.getElementById('severityChart'), {
+        type: 'bar',
+        data: {
+            labels: severityData.map(item => item.severity),
+            datasets: [{
+                label: 'Number of Bugs',
+                data: severityData.map(item => item.count)
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+
+    // Monthly Trends Chart
+    new Chart(document.getElementById('trendChart'), {
+        type: 'line',
+        data: {
+            labels: monthlyData.map(item => item.month),
+            datasets: [
+                {
+                    label: 'Reported Bugs',
+                    data: monthlyData.map(item => item.reported),
+                    tension: 0.3
+                },
+                {
+                    label: 'Resolved Bugs',
+                    data: monthlyData.map(item => item.resolved),
+                    tension: 0.3
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

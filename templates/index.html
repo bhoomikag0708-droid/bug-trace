@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BugTrace | Defect Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="site-header">
+    <a class="brand" href="/">
+        <span class="brand-icon">B</span>
+        <span>BugTrace</span>
+    </a>
+
+    <nav class="site-nav">
+        <a href="/" class="active">Report Bug</a>
+        <a href="/bugs">Bug Reports</a>
+        <a href="/dashboard">Analytics</a>
+    </nav>
+</header>
+
+<main class="page-shell">
+
+    <section class="welcome-section">
+        <div>
+            <p class="eyebrow">SOFTWARE DEFECT MANAGEMENT PLATFORM</p>
+            <h1>Welcome to BugTrace</h1>
+            <p class="welcome-text">
+                Report, track and analyze software defects
+                through one intelligent platform.
+            </p>
+        </div>
+
+        <div class="welcome-icon">BT</div>
+    </section>
+
+    {% if message %}
+    <div class="alert-message">
+        {{ message }}
+    </div>
+    {% endif %}
+    {% if estimated_hours is not none %}
+<section class="estimate-panel">
+    <div class="estimate-icon">⏱</div>
+    <div>
+        <p class="eyebrow">INTELLIGENT TIME ESTIMATION</p>
+        <h2>Estimated Resolution Time</h2>
+        <p class="estimate-value">{{ estimated_hours }} hours</p>
+        <p class="estimate-note">
+            Based on historical bug resolution records.
+            This is an estimate, not a guaranteed completion time.
+        </p>
+    </div>
+</section>
+{% elif message and 'Bug reported successfully' in message %}
+<section class="estimate-panel">
+    <div>
+        <p class="eyebrow">INTELLIGENT TIME ESTIMATION</p>
+        <h2>Historical data is insufficient</h2>
+        <p class="estimate-note">
+            More resolved bug records are needed to generate a reliable estimate.
+        </p>
+    </div>
+</section>
+{% endif %}
+
+    {% if similar_bugs %}
+    <section class="duplicate-panel">
+        <h2>Possible Duplicate Bugs Found</h2>
+        <p>Review these similar reports before submitting your bug.</p>
+
+        {% for bug in similar_bugs %}
+        <div class="duplicate-item">
+            <strong>#{{ bug.bug_id }} — {{ bug.title }}</strong>
+            <span>{{ bug.similarity }}% similarity</span>
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <section class="form-section">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">NEW DEFECT</p>
+                <h2>Submit a Bug Report</h2>
+                <p>Provide the details below to register a software issue.</p>
+            </div>
+        </div>
+
+        <form action="/report" method="POST" class="bug-form">
+
+            <div class="form-group">
+                <label for="title">Bug Title</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="Enter a short bug title"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="description">Bug Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="5"
+                    placeholder="Explain the issue and how it occurs..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="severity">Severity Level</label>
+                    <select id="severity" name="severity" required>
+                        <option value="">Select severity</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reported_by">Reported By</label>
+                    <input
+                        type="text"
+                        id="reported_by"
+                        name="reported_by"
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-button">
+                Submit Bug Report →
+            </button>
+
+        </form>
+    </section>
+
+    <section class="feature-grid">
+
+        <div class="feature-card">
+            <span class="feature-icon">01</span>
+            <h3>Smart Detection</h3>
+            <p>Identify potentially duplicate bug reports using text similarity.</p>
+        </div>
+
+        <div class="feature-card">
+            <span class="feature-icon">02</span>
+            <h3>Bug Tracking</h3>
+            <p>Monitor reported issues and their resolution status.</p>
+        </div>
+
+        <div class="feature-card">
+            <span class="feature-icon">03</span>
+            <h3>Analytics</h3>
+            <p>Analyze bug trends and resolution performance.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    BugTrace — Intelligent Software Defect Management System
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BugTrace | Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bt-login-page">
+
+<div class="bt-login-layout">
+
+    <!-- LEFT BRANDING SECTION -->
+    <section class="bt-login-left">
+
+        <div class="bt-logo">
+            <span class="bt-logo-icon">B</span>
+            <span>BugTrace</span>
+        </div>
+
+        <div class="bt-hero-content">
+            <span class="bt-tag">INTELLIGENT BUG MANAGEMENT</span>
+
+            <h1>Build Better Software.<br>
+                <span>Fix Bugs Faster.</span>
+            </h1>
+
+            <p>
+                A smarter way to track software defects,
+                detect duplicate issues and monitor development progress.
+            </p>
+
+            <div class="bt-feature">
+                <span>01</span>
+                <div>
+                    <h3>Smart Bug Detection</h3>
+                    <p>Identify similar bug reports using machine learning.</p>
+                </div>
+            </div>
+
+            <div class="bt-feature">
+                <span>02</span>
+                <div>
+                    <h3>Real-Time Tracking</h3>
+                    <p>Monitor bug status and resolution progress.</p>
+                </div>
+            </div>
+
+            <div class="bt-feature">
+                <span>03</span>
+                <div>
+                    <h3>Insightful Analytics</h3>
+                    <p>Understand recurring issues through analytics.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bt-left-footer">
+            SOFTWARE QUALITY MANAGEMENT PLATFORM
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT LOGIN SECTION -->
+    <section class="bt-login-right">
+
+        <div class="bt-login-card">
+
+            <div class="bt-mobile-logo">
+                <span class="bt-logo-icon">B</span>
+                <strong>BugTrace</strong>
+            </div>
+
+            <span class="bt-welcome">WELCOME BACK</span>
+
+            <h2>Sign in to your account</h2>
+
+            <p class="bt-login-description">
+                Enter your credentials to access your workspace.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <div class="bt-alert">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="name@example.com"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" class="bt-signin-btn">
+                    Sign In <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="bt-register">
+                New to BugTrace?
+                <a href="{{ url_for('auth.register') }}">Create an account</a>
+            </div>
+
+            <div class="bt-security">
+                <span>🔒</span> Secure access to your workspace
+            </div>
+
+        </div>
+
+        <div class="bt-right-footer">
+            © 2026 BugTrace. All rights reserved.
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

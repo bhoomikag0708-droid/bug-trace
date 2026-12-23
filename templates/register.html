@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BugTrace | Create Account</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bt-login-page">
+
+<div class="bt-login-layout">
+
+    <section class="bt-login-left">
+
+        <div class="bt-logo">
+            <span class="bt-logo-icon">B</span>
+            <span>BugTrace</span>
+        </div>
+
+        <div class="bt-hero-content">
+
+            <span class="bt-tag">JOIN THE WORKSPACE</span>
+
+            <h1>Collaborate Better.<br>
+                <span>Deliver Quality.</span>
+            </h1>
+
+            <p>
+                Create your BugTrace account and become part
+                of a smarter software defect management workspace.
+            </p>
+
+            <div class="bt-feature">
+                <span>01</span>
+                <div>
+                    <h3>Organized Bug Management</h3>
+                    <p>Keep software issues structured and accessible.</p>
+                </div>
+            </div>
+
+            <div class="bt-feature">
+                <span>02</span>
+                <div>
+                    <h3>Intelligent Analysis</h3>
+                    <p>Discover duplicate reports and recurring issues.</p>
+                </div>
+            </div>
+
+            <div class="bt-feature">
+                <span>03</span>
+                <div>
+                    <h3>Team Collaboration</h3>
+                    <p>Work together towards better software quality.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="bt-left-footer">
+            SOFTWARE QUALITY MANAGEMENT PLATFORM
+        </div>
+
+    </section>
+
+
+    <section class="bt-login-right">
+
+        <div class="bt-login-card">
+
+            <div class="bt-mobile-logo">
+                <span class="bt-logo-icon">B</span>
+                <strong>BugTrace</strong>
+            </div>
+
+            <span class="bt-welcome">GET STARTED</span>
+
+            <h2>Create your account</h2>
+
+            <p class="bt-login-description">
+                Enter your details to join the BugTrace workspace.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <div class="bt-alert">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <label for="name">Full Name</label>
+                <input type="text"
+                       id="name"
+                       name="name"
+                       placeholder="Enter your full name"
+                       autocomplete="name"
+                       required>
+
+                <label for="email">Email Address</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="name@example.com"
+                       autocomplete="email"
+                       required>
+
+                <label for="password">Password</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Minimum 8 characters"
+                       minlength="8"
+                       autocomplete="new-password"
+                       required>
+
+                <button type="submit" class="bt-signin-btn">
+                    Create Account <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="bt-register">
+                Already have an account?
+                <a href="{{ url_for('auth.login') }}">Sign In</a>
+            </div>
+
+            <div class="bt-security">
+                🔒 Your account credentials are securely stored
+            </div>
+
+        </div>
+
+        <div class="bt-right-footer">
+            © 2026 BugTrace. All rights reserved.
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>
